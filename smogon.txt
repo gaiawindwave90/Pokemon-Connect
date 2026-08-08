@@ -1,0 +1,228 @@
+Gallade (M) @ Big Nugget
+Shiny: Yes
+Ability: steadfast
+EVs: 252 HP / 252 Atk / 6 Spe
+Adamant Nature
+- Swords Dance
+- Sacred Sword
+- Ice Punch
+- Psycho Cut
+
+Absol (M) @ Master Ball
+Ability: Pressure
+Adamant Nature
+EVs: 6 HP / 252 Atk / 252 Spe
+Shiny: Yes
+- Night Slash
+- Phantom Force
+- Swords Dance
+- Shadow Sneak
+
+Iron Thorns @ Booster Energy  
+Ability: Quark Drive  
+Shiny: Yes  
+EVs: 252 Atk / 252 Def / 6 Spe  
+Naughty Nature  
+- Thunder Tail
+- Rock Wrecker
+- Cruise Elroy 
+- Swords Dance
+
+Mewtwo @ Cutsap Berry  
+Ability: Unnerve
+- Psystrike  
+- Cyclone
+- Sphere of Life
+- Aura Sphere
+
+Articuno @ Ice Memory
+Ability: Snow Cloak
+- Aurora Pulse
+- Mist
+- Aerial Wave
+- Primeval Power
+
+Zapdos @ Electric Memory
+Ability: Static
+- Omega Storm
+- Detect
+- Aerial Wave
+- Primeval Power
+
+Moltres @ Fire Memory
+Ability: Flame Body
+- Fire Storm
+- Safeguard
+- Aerial Wave
+- Primeval Power
+
+Articuno-Galar @ Psychic Memory
+Ability: Competitive
+- Infinity Burst
+- Hypnosis
+- Aerial Wave
+- Primeval Power
+
+Zapdos-Galar @ Fighting Memory
+Ability: Defiant
+- Cruise Elroy
+- Quick Guard
+- Aerial Wave
+- Primeval Power
+
+Moltres-Galar @ Dark Memory
+Ability: Berserk
+- Trickster's Ray
+- Nasty Plot
+- Aerial Wave
+- Primeval Power
+
+Iron Valiant @ Booster Energy  
+Ability: Quark Drive  
+Shiny: Yes  
+EVs: 252 Atk / 252 SpA / 6 Spe  
+Naughty Nature  
+- Spirit Break  
+- Pro Smash
+- Mana Flux  
+- Mind Shake
+
+Meloetta @ Salac Berry  
+Ability: Serene Grace  
+- Relic Song  
+- Power Crouch 
+- Super Spring Jump  
+- Psychic
+
+Ditto @ Dream Ball
+Ability: Imposter
+- Transform
+
+Espeon @ Dream Ball
+Ability: Magic Bounce
+- Extreme Speed
+- Psychic
+- Swift
+- Wish
+
+Tatsugiri-Droopy (M) @ Cornerstone Mask
+Ability: Commander
+Tera Type: Stellar
+Modest Nature
+- Muddy Water
+- Nasty Plot
+- Dragon Cheer
+- Baton Pass
+
+Mew @ Lucky Egg
+Ability: Synchronize
+Tera Type: Stellar
+Modest Nature
+- Fake Tears
+- Acid Spray
+- Psychic
+- Nasty Plot
+
+Venusaur 
+Ability: Overgrow 
+- Ancient Power  
+- Chloroblast  
+- Poison Jab  
+- Hay Fever
+
+Charizard 
+Ability: Blaze 
+- Outrage  
+- Blue Flare
+- Air Slash  
+- Burning Debris
+
+Blastoise  
+Ability: Torrent  
+- Aura Sphere  
+- Hydro Steam  
+- Flash Cannon
+- Sudden Splash
+
+Aerodactyl (M) @ Aerodactylite
+Shiny: Yes
+Ability: Antithesis
+Jolly Nature
+- Paradise Display
+- Primeval Power
+- Crunch
+- Hyper Beam
+
+Chatot (F) @ Throat Spray
+Shiny: Yes
+Ability: Ultrasonic
+Modest Nature
+- Chatter
+- Boomburst
+- Panic Song
+- Air Shooter
+
+Azurill (F) @ Fairy Feather
+Ability: Huge Power
+Adamant Nature
+- Happy Hour
+- Rainbow Rush
+- Waterfall
+- Bubble Bomb
+
+Wyrdeer (M) @ Psychic Gem
+Ability: Mental Overload
+Adamant Nature
+- Psyshield Bash
+- Cosmic Tail
+- Max Rage
+- Confuse Ray
+
+Linoone-Galar (M) @ Big Nugget
+Ability: Pickup
+Adamant Nature
+- Power Theft
+- Star Rush
+- Quick Guard
+- Extreme Speed
+
+Lugia @ Leftovers
+Ability: Pressure
+Gentle Nature
+- Aeroblast
+- Rising Waves
+- Cyclone
+- Regeneration
+
+Heatran (F) @ Heatranite
+Ability: Flash Fire
+Modest Nature
+- Magma Storm
+- Mirror Buster
+- Atomic Fire
+- Earth Power
+
+Arceus-Dragon @ Draco Plate
+Shiny: Yes
+Ability: Multitype
+Modest Nature
+- Ultramancer
+- Judgment
+- Regeneration
+- Max Blast
+
+Terapagos @ Mystery Plate
+Shiny: Yes
+Modest Nature
+- Sedating Thought
+- Flamethrower
+- Tera Starstorm
+- Gaia Wind Wave
+
+Silvally-Dragon @ Dragon Memory
+Shiny: Yes
+Adamant Nature
+- Ultramancer
+- Multi-Attack
+- Brutal Power
+- Omni Cannon
