@@ -1,0 +1,5 @@
+﻿Name       = Name Box
+Version    = 4.0
+Essentials = 21.1
+Website = NONE
+Credits    = Bezier

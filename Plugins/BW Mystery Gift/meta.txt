@@ -1,0 +1,5 @@
+Name         = BW Mystery Gift And Card Album
+Essentials   = 21.1
+Version      = 2.5.5
+Website      = https://eeveeexpo.com/resources/1800/
+Credits      = KleinStudio, Richard PT, Maruno

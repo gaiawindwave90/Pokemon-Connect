@@ -1,0 +1,2 @@
+ID: 1 | Type: 0 | Item: DURALUDON (Lv45) | Name: Hardron Duraludon!
+ID: 2 | Type: 0 | Item: KANGASKHAN (Lv5) | Name: A special Kangaskahn!

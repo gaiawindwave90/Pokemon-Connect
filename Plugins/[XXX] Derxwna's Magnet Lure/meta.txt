@@ -1,0 +1,5 @@
+﻿Name      = Derxwna's Magnet Lure
+Version   = 1.0
+Website   = https://eeveeexpo.com/
+Credits   = DerxwnaKapsyla
+Essentials = 21.1

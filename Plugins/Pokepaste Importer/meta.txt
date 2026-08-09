@@ -1,0 +1,4 @@
+Name         = Pokepaste Importer
+Version      = 1.5
+Essentials   = 21.1
+Credits      = Grogro

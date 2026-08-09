@@ -1,0 +1,858 @@
+#---------------------------------------
+pbEachPokemon { |pkmn, box| pkmn.level = 100 }
+pbEachPokemon { |pkmn, box| pkmn.happiness = 255 }
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+#---------------------------------------
+pbEachPokemon { |pkmn, box| pkmn.tera_type = nil }
+pbEachPokemon { |pkmn, box| pkmn.name = nil }
+pbEachPokemon { |pkmn, box| pkmn.types = nil }
+pbEachPokemon { |pkmn, box| pkmn.hiddenPowerType = :NORMAL }
+pbEachPokemon { |pkmn, box| pkmn.hiddenPowerBase = 80 }
+pbEachPokemon { |pkmn, box| pkmn.hiddenPowerCategory = 1 }
+pbEachPokemon { |pkmn, box| pkmn.hiddenPowerAccuracy = 100 }
+pbEachPokemon { |pkmn, box| pkmn.record_first_moves }
+pbEachPokemon { |pkmn, box| pkmn.reset_moves }
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+#---------------------------------------
+$player.party[0].moves.clear
+$player.party[0].hiddenPowerType = :ICE
+$player.party[0].hiddenPowerBase = 145
+$player.party[0].learn_move(:HIDDENPOWER2)
+  $player.party[0].moves.length.times do |i|
+  $player.party[0].moves[i].ppup = 3
+  end
+$player.party[0].heal
+$player.party[0].calc_stats
+#---------------------------------------
+$player.party[0].types = [:FIRE, :WATER, :GRASS]
+$player.party[0].bst = {:HP=>130, :ATTACK=>190, :DEFENSE=>150, :SPECIAL_ATTACK=>190, :SPECIAL_DEFENSE=>150, :SPEED=>170}
+$player.party[0].calc_stats
+#---------------------------------------
+#---------------------------------------
+egg1 = $player.party[0]
+egg2 = $player.last_party
+egg2.types = [:FIRE, :WATER, :GRASS, :ELECTRIC, :ICE]
+egg2.bst = {:HP=>120, :ATTACK=>120, :DEFENSE=>120, :SPECIAL_ATTACK=>120, :SPECIAL_DEFENSE=>120, :SPEED=>120}
+egg2.calc_stats
+#---------------------------------------
+#---------------------------------------
+    setBattleRule("3v1")
+    setBattleRule("environ", :Cave)
+    setBattleRule("backdrop", "raid_ultima")
+    setBattleRule("base", "raid_ultima")
+    setBattleRule("databoxStyle", [:Long_Ultima])
+    setBattleRule("battleIntroText", "An Ultima {1} appeared!")
+    setBattleRule("battleBGM", "Pokémon Ruby and Sapphire - Aqua & Magma Leader Battle!")
+    setBattleRule("midbattleScript", :ULTIMA_REGULAR) 
+setBattleRule("editWildPokemon", {
+  :ultima    => true,
+  #:hiddenPowerType    => :FAIRY,
+  #:hiddenPowerBase    => 130,
+  #:hiddenPowerAccuracy    => 0,
+  #:hiddenPowerCategory    => 0,
+  :specialtext    => "It was formerly an Ultima Pokémon.",
+  :ability_index   => 2,
+  #:moves   => [:SING, :HIDDENPOWER2, :DIVINESPEED, :HAPPYHOUR],
+  :scale   => 255
+})
+RaidBattle.start(:HAWLUCHA, {
+  :style      => :Ultima,
+  :rank      => 6,
+  :ko_count   => 8,
+  :shield_hp  => 10,
+})
+
+
+RaidBattle.start(:SENTRET, {
+  :style      => :Ultima
+})
+#---------------------------------------
+
+#---------------------------------------
+setBattleRule("wildterastallize")
+pkmn = Pokemon.new(:SEEL, 5)
+pkmn.shiny  = false
+pkmn.makeFemale
+pkmn.tera_type = :ICE
+#pkmn.item  = :ICIUMZ 
+pkmn.learn_move(:CELEBRATE)
+pkmn.learn_move(:DEEPFREEZE)
+pkmn.learn_move(:FLASHFREEZE)
+pkmn.learn_move(:WATERPULSE)
+pkmn.obtain_method = 4
+pkmn.poke_ball = :CHERISHBALL
+pkmn.bst = {:HP=>85, :ATTACZK=>77, :DEFENSE=>80, :SPECIAL_ATTACK=>125, :SPECIAL_DEFENSE=>90, :SPEED=>65}
+GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+pkmn.types = [:ICE]
+pkmn.evolock = 1
+pkmn.item = :BUBBLEMAIL
+pkmn.mail = Mail.new(:BUBBLEMAIL, "Hello! I have a battle with you and it was fun!", "Seel")
+pkmn.markings = [3, 3, 3, 3, 3, 3]
+pkmn.calc_stats
+WildBattle.start(pkmn)
+#---------------------------------------
+p = Pokemon.new(:IRONBUNDLE, 20)
+p.shiny = true
+p.ability = :QUARKDRIVE
+p.learn_move(:ELECTRICTERRAIN)
+p.learn_move(:RISINGWAVES)
+p.learn_move(:DEEPFREEZE)
+p.learn_move(:ICEBEAM)
+p.base_exp = 1100
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+pbMessage(_INTL("{1}: And who's this?", p.name))
+WildBattle.start(p)
+#---------------------------------------
+gio = Pokemon.new(:TERAPAGOS, 100)
+gio.forceFemale
+gio.hiddenPowerType = :STELLAR
+gio.hiddenPowerBase = 125
+gio.shiny  = false
+gio.hp_level  = 10
+gio.immunities  =  [:OHKO, :ESCAPE, :INDIRECT, :PPLOSS, :TYPECHANGE, :ITEMREMOVAL, :INDIRECT, :CONFUSION, :ABILITYREMOVAL, :DISABLE, :STATDROPS, :ALLSTATUS, :CRITICALHIT, :FLINCH, :SELFKO, :TRANSFORM]
+gio.learn_move(:TERASTARSTORM)
+gio.learn_move(:REGENERATION)
+gio.learn_move(:EXOBOOST)
+gio.learn_move(:HIDDENPOWER2)
+GameData::Stat.each_main { |s| gio.iv[s.id] = 31 }
+gio.calc_stats
+pkmn1 = $player.party[0]
+pkmn2 = $player.party[1]
+pkmn3 = $player.party[2]
+pkmn4 = $player.party[3]
+pkmn5 = $player.party[4]
+pkmn6 = $player.party[5]
+setBattleRule("databoxStyle", [:Long, "{1} the Guardian"])
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+pbMessage(_INTL("{1}: So, I heard you're going to challenge me, aren't you?", gio.name))
+WildBattle.start(gio)
+#---------------------------------------
+if $player.party[0].species = :ARTICUNO && $player.party[0].form  = 1
+$player.party[0].level = 100
+$player.party[0].happiness = 255
+$player.party[0].ability_index = 2
+$player.party[0].tera_type = :STELLAR
+$player.party[0].hiddenPowerType = :FLYING
+$player.party[0].hiddenPowerBase = 110
+$player.party[0].learn_move(:HIDDENPOWER2)
+$player.party[0].learn_move(:FREEZINGGLARE)
+$player.party[0].learn_move(:REGENERATION)
+$player.party[0].learn_move(:HURRICANE)
+  $player.party[0].moves.length.times do |i|
+  $player.party[0].moves[i].ppup = 3
+  end
+$player.party[0].heal
+$player.party[0].calc_stats
+end
+#---------------------------------------
+egg = $player.last_party
+egg.shiny = true
+egg.learn_move(:HIDDENPOWER2)
+egg.learn_move(:PANICSONG)
+egg.learn_move(:HYDROKINESIS)
+egg.learn_move(:VERTIGO)
+egg.zeopower = :ETERNITY
+egg.hiddenPowerType = :NUCLEAR
+egg.hiddenPowerBase = 110
+egg.hiddenPowerAccuracy = 0
+egg.hiddenPowerCategory = 0
+egg.calc_stats
+#---------------------------------------
+pbGenerateEgg(:EEVEE, text = "The Mysterious Dimension")
+egg = $player.last_party
+egg.shiny = true
+egg.learn_move(:HIDDENPOWER2)
+egg.learn_move(:PANICSONG)
+egg.learn_move(:COSMICTAIL)
+egg.learn_move(:HEARTFELTPULSE)
+egg.zeopower = :ETERNITY
+egg.hiddenPowerType = :COSMIC
+egg.hiddenPowerBase = 100
+egg.hiddenPowerAccuracy = 0
+egg.hiddenPowerCategory = 0
+egg.egg_groups = [:Undiscovered]
+egg.calc_stats
+#---------------------------------------
+gio = Pokemon.new(:ARCEUS, 100)
+gio.bst = {:HP=>255, :ATTACK=>255, :DEFENSE=>999, :SPECIAL_ATTACK=>255, :SPECIAL_DEFENSE=>999, :SPEED=>255}
+gio.ability = :MIRACLEGUARD
+gio.hue = 270
+GameData::Stat.each_main { |s| gio.iv[s.id] = 31 }
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+pbMessage(_INTL("Being an innocent person won't let yourself get away!!!"))
+WildBattle.start(gio)
+#---------------------------------------
+zeouser = $player.get_pokemon_with_zeopower(:JUSTICE)
+speciesname = (zeouser) ? zeouser.name : $player.name
+pbMessage(_INTL("{1} used the power of {2} to seek destiny!", speciesname, GameData::ZeoPower.get(:JUSTICE).name))
+pbZeoPowerAnimation(zeouser)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 0, 128), 8)
+        pbWait(0.5)
+#---------------------------------------
+movefinder = $player.get_pokemon_with_move(:HIDDENPOWER)
+speciesname = (movefinder) ? movefinder.name : $player.name
+pbMessage(_INTL("{1}: Well, it's a certain that my hidden power will reveal the cause.", speciesname))
+pbMessage(_INTL("{1} used {2}!", speciesname, GameData::Move.get(:HIDDENPOWER).name))
+pbHiddenMoveAnimation(movefinder)
+        pbWait(1.0)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 255, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 0, 255, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 255, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 255, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 255, 255, 128), 8)
+        pbWait(1.5)
+gio = Pokemon.new(:ARCEUS, 100)
+gio.bst = {:HP=>255, :ATTACK=>255, :DEFENSE=>999, :SPECIAL_ATTACK=>255, :SPECIAL_DEFENSE=>999, :SPEED=>255}
+gio.shiny = true
+gio.ability = :MIRACLEGUARD
+gio.learn_move(:SUPERHAX)
+gio.learn_move(:PHOTONGEYSER)
+gio.learn_move(:THUNDERBOLT)
+gio.learn_move(:SOAK)
+gio.hue = 270
+GameData::Stat.each_main { |s| gio.iv[s.id] = 31 }
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+Pokemon.play_cry(:ARCEUS)
+pbMessage(_INTL("Being an innocent person won't let yourself get away!!!"))
+pbWait(1.5)
+WildBattle.start(gio)
+#---------------------------------------
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+p = Pokemon.new(:CINDERACE, 59)
+p.shiny = true
+p.hiddenPowerType = :GRASS
+p.hiddenPowerBase = 125
+p.learn_move(:PYROBALL)
+p.learn_move(:THUNDERPUNCH)
+p.learn_move(:HIDDENPOWER2)
+p.learn_move(:SWORDSDANCE)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+WildBattle.start(p)
+
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+#---------------------------------------
+movefinder = $player.get_pokemon_with_move(:HIDDENPOWER2)
+speciesname = (movefinder) ? movefinder.name : $player.name
+pbMessage(_INTL("{1} used {2}!", speciesname, GameData::Move.get(:HIDDENPOWER2).name))
+pbHiddenMoveAnimation(movefinder)
+        pbWait(1.0)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 255, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 0, 255, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 255, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 255, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 255, 255, 128), 8)
+        pbWait(1.5)
+gio = Pokemon.new(:ARCEUS, 85)
+GameData::Stat.each_main { |s| gio.iv[s.id] = 31 }
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+Pokemon.play_cry(:ARCEUS)
+pbMessage(_INTL("You need to face me!?"))
+pbWait(1.5)
+WildBattle.start(gio)
+#---------------------------------------
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+aqua = Pokemon.new(:MEW, 19)
+aqua.shiny  = true
+aqua.name  = "Aqua"
+aqua.learn_move(:AQUAJET)
+aqua.learn_move(:AURORABEAM)
+aqua.learn_move(:ORIGINPULSE)
+aqua.learn_move(:NASTYPLOT)
+GameData::Stat.each_main { |s| aqua.iv[s.id] = 31 }
+aqua.calc_stats
+pbMessage(_INTL("Someone attacked for for no reason!"))
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+WildBattle.start(aqua)
+
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+pbMessage(_INTL("{1} teleported himself back into his own dimension.", aqua.name))
+#---------------------------------------
+hero = pbMapInterpreter.get_character($game_player)
+youngster = pbMapInterpreter.get_character(4)
+camper = pbMapInterpreter.get_character(5)
+picnicker = pbMapInterpreter.get_character(6)
+beauty = pbMapInterpreter.get_character(7)
+hiker = pbMapInterpreter.get_character(8)
+fisher = pbMapInterpreter.get_character(9)
+lass = pbMapInterpreter.get_character(10)
+cool_female = pbMapInterpreter.get_character(11)
+cool_male = pbMapInterpreter.get_character(12)
+may = pbMapInterpreter.get_character(13)
+rival = pbMapInterpreter.get_character(14)
+	         pbMoveRoute(youngster,
+                    [PBMoveRoute::BACKWARD,
+                     PBMoveRoute::CHANGE_SPEED, 4,
+                     PBMoveRoute::SCRIPT_ASYNC, "jumpForward"])
+        pbWait(0.9)
+        pbShake(9, 9, 8)
+        pbFlash(Color.new(255, 128, 128, 128), 8)
+        pbMoveRoute(youngster,
+                    [PBMoveRoute::BACKWARD,
+                     PBMoveRoute::CHANGE_SPEED, 2])
+        pbWait(1.0)
+        pbMoveRoute(youngster, [PBMoveRoute::FORWARD])
+pbMessage(_INTL("You seem to be a joke, huh?"))
+Console.echoln "#{$player.name} is just stupid!"
+print "Innocence doesn't get you far..."
+#---------------------------------------
+hero = pbMapInterpreter.get_character($game_player)
+youngster = pbMapInterpreter.get_character(4)
+camper = pbMapInterpreter.get_character(5)
+picnicker = pbMapInterpreter.get_character(6)
+beauty = pbMapInterpreter.get_character(7)
+hiker = pbMapInterpreter.get_character(8)
+fisher = pbMapInterpreter.get_character(9)
+lass = pbMapInterpreter.get_character(10)
+cool_female = pbMapInterpreter.get_character(11)
+cool_male = pbMapInterpreter.get_character(12)
+may = pbMapInterpreter.get_character(13)
+rival = pbMapInterpreter.get_character(14)
+pbMoveRoute(may, [PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::DOWN, PBMoveRoute::OPACITY, 0])
+pbWait(1.0)
+
+$game_player.start_flash(Color.new(255, 128, 128, 128), 8)
+
+
+pbGenerateEgg(:EEVEE, text = "The Mysterious Dimension")
+egg = $player.last_party
+egg.shiny = true
+egg.learn_move(:HIDDENPOWER2)
+egg.learn_move(:SING)
+egg.zeopower = :ETERNITY
+egg.hiddenPowerType = :COSMIC
+egg.hiddenPowerBase = 140
+egg.hiddenPowerAccuracy = 0
+egg.hiddenPowerCategory = 1
+egg.calc_stats
+#---------------------------------------
+genteam("smogon.txt", inf=0, sup=1000)
+
+
+setBattleRule("midbattleScript", {
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  },
+  "BattleEndLose" => {
+  "wildFlee"   => true
+    }
+})
+
+
+pbTextEntry("What's the password?",0,35,103)
+
+if ["CatFour"].include?(pbGet(103))
+
+
+if pbGet(105).include?(pbGet(103))
+
+$game_variables[105] = []
+
+["YIKES"].include?(pbGet(255))
+
+GPU Cache Max: 16384
+
+
+flags = ["UltraBeast"]
+
+$PokemonStorage
+
+genteam("smogon.txt", inf=0, sup=1000)
+
+pbEachPokemon { |pkmn, box| pkmn.shiny = true }
+pbEachPokemon { |pkmn, box| pkmn.tera_type = :STELLAR }
+pbEachPokemon { |pkmn, box| pkmn.happiness = 255 }
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.level = 100 }
+pbEachPokemon { |pkmn, box| pkmn.hiddenPowerType = :NORMAL }
+pbEachPokemon { |pkmn, box| pkmn.hiddenPowerBase = 80 }
+pbEachPokemon { |pkmn, box| pkmn.record_first_moves }
+#---------------------------------------
+CatFour
+EonDuo
+ExtremeEevee
+MaxwellHouse
+BFDI
+NextLevelMad
+SteelBreak
+SuperPower
+TumblrLand
+ThisAdvertStinks
+Spring2025
+USACartoonExpress
+HakunaMatata
+1994
+SimplyTheBest
+GetOverHere
+ANewHero
+NoOneNeedsToKnow
+IzzysOlympicGold
+KYNetwork
+SummersOverBacktoSchool
+TeddyDinomac
+NickIsKids
+PringlesPro
+PBSPTVPark
+ThisIsHowWeLookAt
+AlwaysLowPrices
+TargetAhead
+Spinpasta
+SaveMoneyLiveBetter
+
+
+Wall - Sky Poster
+Decor -  Marill Doll
+Board - Solid Board
+
+CharizardsRed
+VenusaursGreen
+BlastoisesBlue
+PikachusYellow
+LugiasSilver
+HoOhsGold
+SuicunesCrystal
+GroudonsRuby
+KyogresSapphire
+RayquazasEmerald
+DialgasDiamond
+PalkiasPearl
+GiratinasPlatinum
+ReshiramsBlack
+ZekromWhite
+BKyuremsBlack2
+WKyuremsWhite2
+XerneassX
+YveltalsY
+SolgaleosSun
+LunalasMoon
+DMNecrozmasUltraSun
+DWNecrozmasUltraMoon
+ZaciansSword
+ZamazentasShield
+UrshifusArmor
+CalyrexsCrown
+ArceusLegends
+KoraidonsScarlet
+MiraidonsViolet
+OgerponsTeal
+TerapagosIndigo
+ZygardesLegendsZA
+#---------------------------------------
+        pbMoveRoute($game_player,
+                    [PBMoveRoute::BACKWARD,
+                     PBMoveRoute::CHANGE_SPEED, 4,
+                     PBMoveRoute::SCRIPT_ASYNC, "jumpForward"])
+        pbWait(0.9)
+        pbShake(9, 9, 8)
+        pbFlash(Color.new(255, 128, 128, 128), 8)
+        pbMoveRoute($game_player,
+                    [PBMoveRoute::BACKWARD,
+                     PBMoveRoute::CHANGE_SPEED, 2])
+        pbWait(1.0)
+        pbMoveRoute($game_player, [PBMoveRoute::FORWARD])
+        pbMessage(_INTL("Ouch..."))
+        pbWait(1.5)
+p = Pokemon.new(:SHEDINJA, 20)
+p.nature = :ADAMANT
+p.learn_move(:PHANTOMMIRAGE)
+p.learn_move(:WILLOWISP)
+p.learn_move(:PAINSPLIT)
+p.learn_move(:LEECHLIFE)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+pbMessage(_INTL("{1}: You've met with a terrible fate, haven't you?", p.name))
+WildBattle.start(p)
+
+gio = Pokemon.new(:BLISSEY, 100)
+@sprites["pokemon"].setPokemonBitmap(gio)
+#---------------------------------------
+#===============================================================================
+# Cut
+#===============================================================================
+def pbCut
+  move = :CUT
+  movefinder = $player.get_pokemon_with_move(move)
+  if !pbCheckHiddenMoveBadge(Settings::BADGE_FOR_CUT, false) || (!$DEBUG && !movefinder)
+    pbMessage(_INTL("This tree looks like it can be cut down."))
+    return false
+  end
+  if pbConfirmMessage(_INTL("This tree looks like it can be cut down!\nWould you like to cut it?"))
+    $stats.cut_count += 1
+    speciesname = (movefinder) ? movefinder.name : $player.name
+    pbMessage(_INTL("{1} used {2}!", speciesname, GameData::Move.get(move).name))
+    pbHiddenMoveAnimation(movefinder)
+    return true
+  end
+  return false
+end
+#---------------------------------------
+movefinder = $player.get_pokemon_with_move(HIDDENPOWER2)
+pbHiddenMoveAnimation(movefinder)
+
+
+def pbTesseract
+  move = :TESSERACT
+  movefinder = $player.get_pokemon_with_move(move)
+  if !$DEBUG && !movefinder
+    pbMessage(_INTL("A vortext of that portal needs to be opened."))
+    return false
+  end
+  if pbConfirmMessage(_INTL("A vortext of that portal needs to be opened.\nWould you like to use Tesseract?"))
+    speciesname = (movefinder) ? movefinder.name : $player.name
+    pbMessage(_INTL("{1} used {2}!", speciesname, GameData::Move.get(move).name))
+    pbHiddenMoveAnimation(movefinder)
+    return true
+  end
+  return false
+end
+pbTesseract
+
+
+def pbTesseract
+  move = :TESSERACT
+  movefinder = $player.get_pokemon_with_move(move)
+  if !$DEBUG && !movefinder
+    pbMessage(_INTL("A vortext of that portal needs to be opened."))
+    return false
+  end
+  if pbConfirmMessage(_INTL("A vortext of that portal needs to be opened.\nWould you like to use Tesseract?"))
+    speciesname = (movefinder) ? movefinder.name : $player.name
+    pbMessage(_INTL("{1} used {2}!", speciesname, GameData::Move.get(move).name))
+    pbHiddenMoveAnimation(movefinder)
+    return true
+  end
+  return false
+end
+#---------------------------------------
+#---------------------------------------
+movefinder = $player.get_pokemon_with_move(:HIDDENPOWER)
+speciesname = (movefinder) ? movefinder.name : $player.name
+pbMessage(_INTL("{1} used {2}!", speciesname, GameData::Move.get(:HIDDENPOWER).name))
+pbHiddenMoveAnimation(movefinder)
+        pbWait(1.0)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 255, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 0, 255, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 0, 255, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(255, 255, 0, 128), 8)
+        pbWait(0.5)
+        pbSEPlay("Poison step")
+        pbShake(1, 25, 8)
+        pbFlash(Color.new(0, 255, 255, 128), 8)
+        pbWait(1.5)
+gio = Pokemon.new(:ARCEUS, 85)
+GameData::Stat.each_main { |s| gio.iv[s.id] = 31 }
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+Pokemon.play_cry(:ARCEUS)
+pbMessage(_INTL("You need to face me!?"))
+pbWait(1.5)
+WildBattle.start(gio)
+#---------------------------------------------------------------
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+p = Pokemon.new(:CLEFAIRY, 75)
+p.shiny  = false
+p.super_shiny  = false
+p.name  = "Bella"
+p.makeFemale
+p.hp_level  = 18
+p.immunities  =  [:OHKO, :ESCAPE, :INDIRECT, :PPLOSS, :TYPECHANGE, :ITEMREMOVAL, :INDIRECT, :CONFUSION, :ABILITYREMOVAL, :DISABLE, :STATDROPS, :ALLSTATUS, :CRITICALHIT, :FLINCH, :SELFKO, :TRANSFORM]
+p.ability = :AURASURGE
+p.hue = 1000
+p.shiny = true
+p.super_shiny = false
+p.hiddenPowerType = :GROUND
+p.hiddenPowerBase = 250
+p.zeopower = :JUSTICE
+p.learn_move(:ASTRALFLARE)
+p.learn_move(:SEDATINGTHOUGHT)
+p.learn_move(:HIDDENPOWER2)
+p.types = [:PSYCHIC, :COSMIC]
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.bst = {:HP=>110, :ATTACK=>195, :DEFENSE=>110, :SPECIAL_ATTACK=>195, :SPECIAL_DEFENSE=>110, :SPEED=>195}
+  p.moves.length.times do |i|
+  p.moves[i].ppup = 999
+  end
+p.calc_stats
+pbMessage(_INTL("{1}: {2}! Get your fucking ass in here! Now!", p.name, $player.name))
+setBattleRule("databoxStyle", [:Long, "{1} the True Boss"])
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+WildBattle.start(p)
+#---------------------------------------
+#---------------------------------------
+gio1 = Pokemon.new(:GROUDON, 100)
+gio1.item  = :REDORB
+gio1.learn_move(:FIREPUNCH)
+gio1.learn_move(:PRECIPICEBLADES)
+gio1.learn_move(:BRUTALPOWER)
+gio1.learn_move(:SLASH)
+gio1.calc_stats
+gio2 = Pokemon.new(:KYOGRE, 100)
+gio2.item  = :BLUEORB
+gio2.learn_move(:ORIGINPULSE)
+gio2.learn_move(:THUNDER)
+gio2.learn_move(:SEDATINGTHOUGHT)
+gio2.learn_move(:ICEBEAM)
+gio2.calc_stats
+gio3 = Pokemon.new(:RAYQUAZA, 100)
+gio3.learn_move(:DRAGONASCENT)
+gio3.learn_move(:SEDATINGTHOUGHT)
+gio3.learn_move(:BRUTALPOWER)
+gio3.learn_move(:OUTRAGE)
+gio3.calc_stats
+setBattleRule("battleIntroText", "{1}, {2} and {3} all wanted to fight!")
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("wildMegaEvolution")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_foe2" => {
+    "setBattler" => :Self,
+    "megaEvolve" => [true, "{1} Mega Evolved!"], 
+  }
+})
+setBattleRule("1v3")
+WildBattle.start(gio1, gio2, gio3)
+
+p = Pokemon.new(:VAPOREON, 60)
+p.learn_move(:TRAILBLAZE)
+p.learn_move(:ICEBEAM)
+p.learn_move(:WISH)
+p.learn_move(:SURF)
+p.nature = :BOLD
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p2 = Pokemon.new(:JOLTEON, 60)
+p2.learn_move(:TRAILBLAZE)
+p2.learn_move(:AGILITY)
+p2.learn_move(:WISH)
+p2.learn_move(:THUNDERBOLT)
+p2.nature = :TIMID
+GameData::Stat.each_main { |s| p2.iv[s.id] = 31 }
+p3 = Pokemon.new(:FLAREON, 60)
+p3.learn_move(:TRAILBLAZE)
+p3.learn_move(:BITE)
+p3.learn_move(:WISH)
+p3.learn_move(:FLAREBLITZ)
+p3.nature = :ADAMANT
+p3.hue = 340
+GameData::Stat.each_main { |s| p3.iv[s.id] = 31 }
+p3.ability_index = 2
+p.calc_stats
+setBattleRule("battleIntroText", "{1}, {2} and {3} all wanted to fight!")
+setBattleRule("1v3")
+WildBattle.start(p, p2, p3)
+#---------------------------------------
+pbWait(2)
+pbMoveRoute($game_player, [
+  PBMoveRoute::CHANGE_SPEED, 2, 
+  PBMoveRoute::BACKWARD,
+  PBMoveRoute::BACKWARD,
+  PBMoveRoute::BACKWARD,
+])
+pbWait(2)
+pbMessage(_INTL("{1}: Welcome, {2}! I hope you ended up my day!",  $player.party[0].name, $player.name))
+pbMessage(_INTL("{1}: What are you talking about?",  $player.name))
+pbMessage(_INTL("{1}: You are going to smash my ass off so have at you!",  $player.party[0].name))
+pbWait(2)
+gio = Pokemon.new(:RAYQUAZA, 100)
+gio.learn_move(:DRAGONASCENT)
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("wildMegaEvolution")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_foe" => {
+    "setBattler" => :Self,
+    "megaEvolve" => [true, "{1} Mega Evolved!"], 
+  }
+})
+pbMessage(_INTL("{1}: So have we met?",  gio.name))
+WildBattle.start(gio)
+#---------------------------------------
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+pbMessage(_INTL("{1}: You think you’re in control {2}, but Team Rocket has corrupted anything beyond recognition.", p.name, $player.name))
+pbWait(5)
+pbMessage(_INTL("...."))
+pbWait(2)
+pbMessage(_INTL("{1}: No response? Fine!\nI'll be joining your team instead!\nHow's that?", p.name, $player.name))
+pkmn = Pokemon.new(:CLEFAIRY, 25)
+pkmn.hue = 1000
+pkmn.shiny = true
+pkmn.super_shiny = false
+pkmn.name = "Bella"
+pkmn.makeFemale
+pkmn.ability = :AURASURGE
+GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+pkmn.bst = {:HP=>90, :ATTACK=>85, :DEFENSE=>90, :SPECIAL_ATTACK=>125, :SPECIAL_DEFENSE=>90, :SPEED=>60}
+pkmn.types = [:PSYCHIC, :COSMIC]
+pkmn.hiddenPowerType = :GROUND
+pkmn.hiddenPowerBase = 110
+pkmn.poke_ball = :CHERISHBALL
+pkmn.zeopower = :JUSTICE
+pkmn.giveRibbon(:WISHING)
+pkmn.learn_move(:NASTYPLOT)
+pkmn.learn_move(:HIDDENPOWER2)
+pkmn.learn_move(:ASTRALFLARE)
+pkmn.learn_move(:PSYCHIC)
+pkmn.obtain_method = 4
+pkmn.obtain_text = "Beyond Recognition"
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+pbMessage(_INTL("{1} joined {2}'s team!", pkmn.name, $player.name) + "\\me[Pkmn get]\\wtnp[80]")
+pbMessage(_INTL("{1}: I'll try my best to do things for you, {2}!", pkmn.name, $player.name))
+#---------------------------------------
+    rnd=rand(14)
+    case rnd
+    when 0
+      pbMessage(_INTL("{1}: Uzi 9 centimetres!",  $player.party[0].name))
+    when 1
+      pbMessage(_INTL("{1}: Come on then,\nI’ll have you now, eh!",  $player.party[0].name))
+    when 2
+      pbMessage(_INTL("{1}: Achtung!",  $player.party[0].name))
+    when 3
+      pbMessage(_INTL("{1}: Too bad!\nJust missed him!\nHahahahahahahahaha!",  $player.party[0].name))
+    when 4
+      pbMessage(_INTL("{1}: GET OVER HERE!",  $player.party[0].name))
+    when 5
+      pbMessage(_INTL("{1}: FINISH THEM!",  $player.party[0].name))
+    when 6
+      pbMessage(_INTL("{1}: Innocence doesn't get you far...",  $player.party[0].name))
+    when 7
+      pbMessage(_INTL("{1}: Tough guy, eh?",  $player.party[0].name))
+    when 8
+      pbMessage(_INTL("{1}: Welcome!\nThere's no one home!\nNow scram!\nAnd don't come back!\nHahahahahahahahaha!",  $player.party[0].name))
+    when 9
+      pbMessage(_INTL("{1}: Game over, tough guy!",  $player.party[0].name))
+    when 10
+      pbMessage(_INTL("{1}: Target acquired!",  $player.party[0].name))
+    when 11
+      pbMessage(_INTL("{1}: It's Happy Hour!",  $player.party[0].name))
+    when 12
+      pbMessage(_INTL("{1}: BLAURRGHHAAAAALAAA!",  $player.party[0].name))
+    when 13
+      pbMessage(_INTL("{1}: Boo! Gotcha!",  $player.party[0].name))
+    end
+#---------------------------------------

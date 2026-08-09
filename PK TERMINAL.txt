@@ -1,0 +1,1033 @@
+
+
+$player.party[0].happiness = 255
+$player.party[0].species = GameData::Species.get($player.party[0].species).get_baby_species(false)
+pbForceEvo($player.party[0])
+
+
+
+$player.party[0].species_data.base_stats.clone[:HP] 
+
+
+GameData::Stat.each_main { |s| $player.party[0].ev[s.id] = 0}
+
+
+setBattleRule("2v1")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("raidStyleCapture", { 
+  :capture_chance => 150
+})
+WildBattle.start(:PIKACHU, 100)
+
+{}
+
+
+stats = {}
+baseStats
+
+$player.party[0].basestats
+
+
+$player.party[0].baseStats == $player.party[1].baseStats
+
+$player.party[0].types= [:FIRE, :WATER, :ELECTRIC, :PSYCHIC, :DARK, :GRASS, :ICE, :FAIRY]
+$player.party[0].tera_type= :STELLAR
+
+$player.party[0].types= [:FIRE, :WATER, :GRASS]
+
+
+genteam("smogon.txt", inf=0, sup=1000)
+
+$player.party[0].Color.new(-33, -5, -26, 255)
+
+$player.party[0].attack == 999
+$player.party[0].calc_stats
+
+
+
+$player.party[0].shiny = true
+$player.party[0].egg_groups = [:Undiscovered]
+$player.party[0].calc_stats
+
+
+$player.party[0].attack = 999
+$player.party[0].calc_stats
+
+pbMessage(_INTL("{1}: Take this one in your face motherfucker!", $player.party[0].name))
+
+
+    GameData::Stat.each_main do |s|
+      @iv[s.id]       = rand(IV_STAT_LIMIT + 1)
+      @ev[s.id]       = 0
+    end
+
+pbMessage(_INTL("{1}: I am the multi-fusion generator. This is an experimental 
+feature.", $player.party[0].name))
+pbMessage(_INTL("{1}: Select 5 Pokémon and I'll try to combine them.", $player.party[0].name))
+poke1 = pbChooseSpeciesList(1)
+poke2 = pbChooseSpeciesList(1)
+poke3 = pbChooseSpeciesList(1)
+poke4 = pbChooseSpeciesList(1)
+poke5 = pbChooseSpeciesList(1)
+addNewMultiFusion(poke1,poke2,poke3,poke4,poke5,5)
+
+
+$player.party[0].calc_stats
+
+$player.party[0].bst = nil
+$player.party[0].calc_stats
+
+pbMessage(_INTL("{1} became overpowered!", $player.party[0].name))
+$player.party[0].bst = {:HP=>999, :ATTACK=>999, :DEFENSE=>999, :SPECIAL_ATTACK=>999, :SPECIAL_DEFENSE=>999, :SPEED=>999}
+$player.party[0].calc_stats
+
+
+
+PluginManager.compilePlugins(order, plugins)
+PluginManager.runPlugins
+
+PluginManager
+
+$player.party[0].print_all_attributes
+
+
+
+$player.party[0].calc_stats
+  $player.party[0].moves.length.times do |i|
+  $player.party[0].moves[i].ppup = 7
+  end
+
+  $player.party[0].moves.length.times do |i|
+  $player.party[0].moves[i].ppup = 15
+  end
+      $player.party[0].calc_stats
+      $player.party[0].heal
+#####bongo bong
+  
+      $player.party[0].ability = :ULTRASHIFT
+      $player.party[0].level = 100
+      $player.party[0].calc_stats
+      $player.party[0].heal
+
+    $player.party.each_with_index do |pkmn, i|
+      pkmn.level              = 100
+    GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+     #GameData::Stat.each_main { |s| pkmn.ev[s.id] = 0}
+	 
+  pkmn.moves.length.times do |i|
+  pkmn.moves[i].ppup = 3
+  end
+      pkmn.happiness = 255
+      pkmn.calc_stats
+      pkmn.heal
+    end
+
+    $player.party.each_with_index do |pkmn, i|
+      pkmn.shiny              = true
+    GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+     GameData::Stat.each_main { |s| pkmn.ev[s.id] = 0}
+      pkmn.calc_stats
+      pkmn.heal
+    end
+
+
+  $player.party[0].moves.length.times do |i|
+  $player.party[0].moves[i].ppup = 7
+  end
+
+$player.party[0].calc_stats
+
+
+$player.party[0].baseStats[:HP] = 999
+
+$player.party[0].calc_stats
+
+pkmn = Pokemon.new(:ZIGZAGOON, 10)
+pkmn.form = 1
+pkmn.shiny = true
+pkmn.learn_move(:OBSTRUCT)
+pkmn.learn_move(:NIGHTSLASH)
+pkmn.learn_move(:EXTREMESPEED)
+pkmn.learn_move(:COUNTER)
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+pbMessage(_INTL("{1} obtained {2}!", $player.name, pkmn.name) + "\\me[Pkmn get]\\wtnp[80]")
+
+
+pkmn = Pokemon.new(:COSMOG, 5)
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+
+pkmn = Pokemon.new(:SPRIGATITO, 5)
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+
+pkmn = Pokemon.new(:FUECOCO, 5)
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+
+pkmn = Pokemon.new(:QUAXLY, 5)
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+
+
+pkmn = Pokemon.new(:SENTRET, 5)
+pkmn.form = 1
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+
+pkmn = $player.party[0]
+pkmn.ability = :ULTRASHIFT
+pkmn.egg_groups = [:Undiscovered]
+pkmn.calc_stats
+
+
+
+addNewMultiFusion(:HOOH, :LUGIA, :CELEBI, :MEW, :MEWTWO, level = 100)
+
+$game_variables[50] = 2
+setBattleRule("skillLevel", 100)
+setBattleRule("midbattleScript", :DEMO_BROCK_1)
+TrainerBattle.start(:LEADER_Brock, "Brock")
+
+prizes = [:MEOWTH, :DIGLETT, :GEODUDE, :SANDSHREW, :RATTATA, :VULPIX, :ZIGZAGOON, :YAMASK, :FARFETCHD, :WOOPER]
+random_prize = prizes.sample
+p = Pokemon.new(random_prize, 5)
+p.form = 1
+p.iv = 31
+p.reset_moves
+p.calc_stats
+pbAddPokemon(p)
+
+
+$player.party[0].learn_move(:REGENERATION)
+$player.party[0].learn_move(:EXOBOOST)
+$player.party[0].learn_move(:OMNICANNON)
+
+$player.party[0].bst = nil
+$player.party[0].calc_stats
+
+
+pkmn = $player.party[0]
+pkmn.hiddenPowerType = :NUCLEAR
+pkmn.hiddenPowerBase = 125
+pkmn.hiddenPowerAccuracy = 0
+  pkmn.moves.length.times do |i|
+  pkmn.moves[i].ppup = 15
+  end
+pkmn.calc_stats
+pkmn.heal
+
+    $player.party.each_with_index do |pkmn, i|
+      pkmn.level              = 100
+    GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+     #GameData::Stat.each_main { |s| pkmn.ev[s.id] = 0}
+	 
+  pkmn.moves.length.times do |i|
+  pkmn.moves[i].ppup = 3
+  end
+      pkmn.happiness = 255
+      pkmn.calc_stats
+      pkmn.heal
+    end
+
+
+$player.party[0].types = [:FIRE, :WATER, :GRASS]
+$player.party[0].tera_type = :STELLAR
+
+pbMessage(_INTL("GYAAAAAAAAA!!!!!!"))
+setBattleRule("1v3")
+WildBattle.start(:ARTICUNO, 100, :ZAPDOS, 100, :MOLTRES, 100)	   
+
+
+WildBattle.start(:FEZANDIPITI, 60)
+
+
+
+
+
+dec = Pokemon.new(:MANAPHY, 25)
+dec.shiny = true
+dec.ability_index = 2
+dec.tera_type = :ICE
+dec.learn_move(:ICEBEAM)
+dec.learn_move(:FAKETEARS)
+dec.learn_move(:TAILGLOW)
+dec.learn_move(:SURF)
+dec.calc_stats
+pbMessage(_INTL("{1}: Don't act up...", dec.name))
+WildBattle.start(dec)
+
+
+
+$player.party.clear
+dec = Pokemon.new(:SMEARGLE, 20)
+dec.shiny = true
+dec.name = "David"
+dec.learn_move(:SKETCH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+pbAddPokemonSilent(dec)
+pbMessage(_INTL("{1}: Hi! I'm gonna join you for fun!", dec.name))
+
+dec = Pokemon.new(:MAGMAR, 25)
+dec.shiny = true
+dec.learn_move(:SKETCH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+pbStarRaidBattle(:MAGMAR, 25, 255)
+
+
+
+dec = Pokemon.new(:XERNEAS, 100)
+dec.shiny = true
+dec.learn_move(:SKETCH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+pbStarRaidBattle(XERNEAS, 100, 255)
+
+
+$player.party.clear
+dec = Pokemon.new(:KECLEON, 5)
+dec.shiny = true
+dec.name = "Siam"
+dec.learn_move(:PAINT)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+pbAddPokemonSilent(dec)
+pbMessage(_INTL("{1} recieved {2}.", $player.name, dec.name))
+
+WildBattle.start(:HOOPA, 100)
+
+dec = Pokemon.new(:MEWTWO, 100)
+dec.item = :AURORASTONE
+dec.shiny = true
+dec.ability_index = 2
+dec.tera_type = :STELLAR
+dec.learn_move(:NEOBLAST)
+dec.learn_move(:AURASPHERE)
+dec.learn_move(:MIST)
+dec.learn_move(:RECOVER)
+dec.calc_stats
+pbMessage(_INTL("{1}: The bargain... I will come...", dec.name))
+WildBattle.start(dec)
+
+setBattleRule("1v3")
+WildBattle.start(:RATTATA, 2, :PIDGEY, 2, :CATERPIE, 2)
+
+
+
+dec = Pokemon.new(:SKARMORY, 35)
+dec.item = :SKARMORITE
+dec.shiny = true
+dec.ability_index = 2
+WildBattle.start(dec)
+
+
+dec = Pokemon.new(:SNEASEL, 5)
+dec.learn_move(:PURSUIT)
+dec.learn_move(:BEATUP)
+dec.learn_move(:ICEPUNCH)
+dec.learn_move(:NIGHTSLASH)
+dec.calc_stats
+WildBattle.start(dec)
+
+
+dec = Pokemon.new(:VOLCANION, 5)
+dec.learn_move(:RAINDANCE)
+dec.learn_move(:MISTFLARE)
+dec.learn_move(:STEAMERUPTION)
+dec.learn_move(:HYDROSTEAM)
+dec.calc_stats
+WildBattle.start(dec)
+
+dec = Pokemon.new(:IMPIDIMP, 5)
+dec.learn_move(:MISTYTERRAIN)
+dec.learn_move(:MAGICSWIPE)
+dec.learn_move(:BEATUP)
+dec.learn_move(:FALSESURRENDER)
+dec.calc_stats
+WildBattle.start(dec)
+
+WildBattle.start(:VICTINI, 100)
+WildBattle.start(:GENESECT, 100)
+WildBattle.start(:HOOPA, 100)
+
+setBattleRule("1v2")
+WildBattle.start(:SOLGALEO, 100, :LUNALA, 100)
+
+setBattleRule("2v1")
+WildBattle.start(:PONYTA, 5)
+
+
+
+pkmn = Pokemon.new(:CINDERACE, 52)
+pkmn.shiny = true
+pkmn.nature = :ADAMANT
+pkmn.ability_index = 2
+pkmn.learn_move(:PYROBALL)
+GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+pkmn.calc_stats
+pbMessage(_INTL("{1}: YOU!",  pkmn.name))
+pbMessage(_INTL("{1}: Bad idea! Let's run!",  $player.party[0].name))
+WildBattle.start(pkmn)
+
+WildBattle.start(:CINDERACE, 52)
+
+setBattleRule("1v3")
+WildBattle.start(:ARTICUNO, 100, :ZAPDOS, 100, :MOLTRES, 100)
+
+
+$bag.add(:COLORCAPSULE, 1)
+$bag.add(:COLORPOTION, 1)
+$bag.add(:COLORREVERSAL, 1)
+
+$bag.add(:TERAORB, 1)
+$bag.add(:WELLSPRINGMASK, 1)
+$bag.add(:HEARTHFLAMEMASK, 1)
+$bag.add(:CORNERSTONEMASK, 1)
+$bag.add(:FIRESTONE, 10)
+$bag.add(:WATERSTONE, 10)
+$bag.add(:LEAFSTONE, 10)
+$bag.add(:THUNDERSTONE, 10)
+$bag.add(:ICESTONE, 10)
+$bag.add(:SUNSTONE, 10)
+$bag.add(:MOONSTONE, 10)
+$bag.add(:DUSKSTONE, 10)
+$bag.add(:DAWNSTONE, 2)
+$bag.add(:SHINYSTONE, 10)
+$bag.add(:RAZORCLAW, 10)
+$bag.add(:RAZORFANG, 10)
+
+$bag.add(:PRISMSCALE, 5)
+
+$bag.add(:TOWNMAP, 1)
+$bag.add(:ULTRABALL, 70)
+
+
+$player.party[0].types = [:FIRE, :WATER, :GRASS]
+
+ = {:HP=>130, :ATTACK=>170, :DEFENSE=>150, :SPECIAL_ATTACK=>190, :SPECIAL_DEFENSE=>150, :SPEED=>170}
+$player.party[0].calc_stats
+
+$player.party[0].bst = nil
+$player.party[0].calc_stats
+
+
+$player.party[0].ultima = true
+
+$player.party[0].ultima = false
+
+$player.party[0].calc_stats
+
+
+
+p = Pokemon.new(:SHEDINJA, 25)
+p.nature = :ADAMANT
+p.shadow = true
+p.ability_index = 2
+p.learn_move(:PHANTOMMIRAGE)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+pbMessage(_INTL("{1}: Being a naive person won't get yourself away!", p.name))
+WildBattle.start(p)
+
+
+p = Pokemon.new(:SHEDINJA, 100)
+p.nature = :ADAMANT
+p.learn_move(:PHANTOMMIRAGE)
+p.learn_move(:WILLOWISP)
+p.learn_move(:PAINSPLIT)
+p.learn_move(:LEECHLIFE)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+pbMessage(_INTL("{1}: You've met with a terrible fate, haven't you?", p.name))
+WildBattle.start(p)
+
+
+p = Pokemon.new(:CHIENPAO, 85)
+WildBattle.start(p)
+
+
+setBattleRule("skillLevel", 100)
+p = Pokemon.new(:GIRATINA, 100)
+p.shiny = true
+WildBattle.start(p)
+
+
+setBattleRule("skillLevel", 100)
+p = Pokemon.new(:SHEDINJA, 40)
+p.learn_move(:ULTRAMANCER)
+p.learn_move(:DIVINESPEED)
+p.learn_move(:RECYCLE)
+p.learn_move(:RAINBOWWAVE)
+p.item = :FOCUSSASH
+p.shiny = true
+WildBattle.start(p)
+
+p = $player.party[0]
+p.basestats = {:HP=>999, :ATTACK=>999, :DEFENSE=>999, :SPECIAL_ATTACK=>999, :SPECIAL_DEFENSE=>999, :SPEED=>999}
+p.calc_stats
+
+p = $player.party[0]
+p.specialtext = "Recieved from the Mystery Gift."
+p.heal
+
+p1 = Pokemon.new(:KINGAMBIT, 100)
+p1.ability_index = 2
+GameData::Stat.each_main { |s| p1.iv[s.id] = 31 }
+p1.calc_stats
+p2 = Pokemon.new(:KILOWATTREL, 100)
+p2.ability_index = 2
+GameData::Stat.each_main { |s| p2.iv[s.id] = 31 }
+p2.calc_stats
+p3 = Pokemon.new(:GARGANACL, 100)
+p3.ability_index = 2
+GameData::Stat.each_main { |s| p3.iv[s.id] = 31 }
+p3.calc_stats
+setBattleRule("1v3")
+setBattleRule("battleIntroText", "{1}, {2} and {3} all wanted to fight!")
+WildBattle.start(p1, p2, p3)
+
+
+p = Pokemon.new(:FLAMIGO, 25)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.learn_move(:HIGHJUMPKICK)
+p.learn_move(:FLYINGPRESS)
+p.learn_move(:WINGATTACK)
+p.learn_move(:DOUBLETEAM)
+p.ability_index = 2
+p.calc_stats
+pbMessage(_INTL("{1}: Add me!", p.name))
+pbAddPokemonSilent(p)
+
+
+p = Pokemon.new(:FLAMIGO, 35)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.learn_move(:HIGHJUMPKICK)
+p.learn_move(:FLYINGPRESS)
+p.learn_move(:WINGATTACK)
+p.learn_move(:DOUBLETEAM)
+p.ability_index = 2
+p.calc_stats
+PkmnBall(p)
+
+p = Pokemon.new(:DITTO, 5)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.ability_index = 2
+p.calc_stats
+pbMessage(_INTL("{1}: Add me!", p.name))
+pbAddPokemonSilent(p)
+
+
+setBattleRule("battleIntroText", "{1} appeared!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("3v1")
+p = Pokemon.new(:MEW, 100)
+p.base_exp = 1100
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+WildBattle.start(p)
+
+pbEachPokemon { |pkmn, box| pkmn.bst = nil }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+
+
+p = Pokemon.new(:MEW, 100)
+p.learn_move(:TRANSFORM)
+p.learn_move(:PSYCHIC)
+p.learn_move(:MEGAPUNCH)
+p.learn_move(:ANCIENTPOWER)
+p.base_exp = 700
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+WildBattle.start(p)
+
+pokemon = Pokemon.new(:ARCANINE, 50)
+pokemon.shiny = true
+pokemon.palette_0 =
+	"#d5bd94
+	#d8d0c0
+	#000000
+	#101010
+	#b8a098
+	#484018
+	#b49c00
+	#f6e6bd
+	#ffeee6
+	#a4946a
+	#a88830
+	#e8c048
+	#e6d529
+	#734a00
+	#f6ff7b
+	#303030
+	#585858
+	#836a62
+	#786050
+	#806828
+	#e8e8f8
+	#b0b0d0
+	#deded5
+	#fffff6"
+pokemon.palette_1 = 
+	"#535353
+	#5f5f5f
+	#000000
+	#101010
+	#404040
+	#311c1c
+	#5f1612
+	#636363
+	#696969
+	#353535
+	#5a262a
+	#763135
+	#752c23
+	#431219
+	#7f5647
+	#303030
+	#585858
+	#4a3c44
+	#5e4648
+	#492326
+	#e8e8f8
+	#b0b0d0
+	#aeaeac
+	#cdcdc7"
+WildBattle.start(pokemon)
+
+
+pbEachPokemon { |pkmn, box| pkmn.species = GameData::Species.get(pkmn.species).get_baby_species(false) }
+pbEachPokemon { |pkmn, box| pkmn.obtain_method = 0 }
+pbEachPokemon { |pkmn, box| pkmn.owner.id = $player.id }
+pbEachPokemon { |pkmn, box| pkmn.level = 5 }
+pbEachPokemon { |pkmn, box| pkmn.happiness = 255 }
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+
+
+pbEachPokemon { |pkmn, box| pkmn.obtain_method = 0 }
+pbEachPokemon { |pkmn, box| pkmn.owner.id = $player.id }
+pbEachPokemon { |pkmn, box| pkmn.happiness = 255 }
+pbEachPokemon { |pkmn, box| pkmn.zeopower = :FAIRNESS }
+pbEachPokemon { |pkmn, box| pkmn.biography = "Default" }
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+
+
+pkmn = Pokemon.new(:GROUDON, 75)
+pkmn.shiny = true
+pkmn.nature = :ADAMANT
+pkmn.ability_index = 2
+pkmn.learn_move(:PRECIPICEBLADES)
+pkmn.learn_move(:FIREPUNCH)
+pkmn.learn_move(:SLASH)
+pkmn.learn_move(:BRUTALPOWER)
+pkmn.ev[:ATTACK] = 252
+pkmn.ev[:DEFENSE] = 252
+pkmn.ev[:HP] = 6
+GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+pkmn.calc_stats
+WildBattle.start(pkmn)
+
+
+pkmn = Pokemon.new(:KYOGRE, 75)
+pkmn.shiny = true
+pkmn.nature = :MODEST
+pkmn.ability_index = 2
+pkmn.learn_move(:ORIGINPULSE)
+pkmn.learn_move(:ICEBEAM)
+pkmn.learn_move(:THUNDER)
+pkmn.learn_move(:SEDATINGTHOUGHT)
+pkmn.ev[:SPECIAL_ATTACK] = 252
+pkmn.ev[:SPECIAL_DEFENSE] = 252
+pkmn.ev[:HP] = 6
+GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+pkmn.skilllevel
+WildBattle.start(pkmn)
+
+
+pkmn = Pokemon.new(:EEVEE, 25)
+pkmn.shiny = false
+pkmn.form = 1
+pkmn.learn_move(:HOLONLIGHT)
+GameData::Stat.each_main { |s| pkmn.iv[s.id] = 31 }
+pkmn.calc_stats
+setBattleRule("battleIntroText", "{1} appeared!")
+WildBattle.start(pkmn)
+
+
+$player.party.clear
+
+dec = Pokemon.new(:EEVEE, 25)
+dec.shiny = false
+dec.form = 1
+dec.learn_move(:HOLONLIGHT)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:EEVEE, 100)
+dec.shiny = false
+dec.form = 1
+dec.learn_move(:HOLONLIGHT)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+WildBattle.start(dec)
+
+
+
+
+
+dec = Pokemon.new(:DITTO, 5)
+dec.shiny = true
+dec.ability_index = 2
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:MEOWTH, 5)
+dec.shiny = true
+dec.form = 0
+dec.ability_index = 2
+dec.learn_move(:PEEKABOOPUNCH)
+dec.learn_move(:HOLDBACK)
+dec.learn_move(:PETALDANCE)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:GIMMIGHOUL, 5)
+dec.shiny = true
+dec.form = 1
+dec.ability_index = 2
+dec.learn_move(:PANICSONG)
+dec.learn_move(:CELEBRATE)
+dec.learn_move(:PAYDAY)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:EEVEE, 5)
+dec.shiny = true
+dec.form = 0
+dec.ability_index = 2
+dec.learn_move(:SING)
+dec.learn_move(:HOLDBACK)
+dec.learn_move(:STARRUSH)
+dec.learn_move(:WISH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:PIKACHU, 5)
+dec.shiny = true
+dec.form = 0
+dec.ability_index = 2
+dec.learn_move(:SING)
+dec.learn_move(:CELEBRATE)
+dec.learn_move(:FLY)
+dec.learn_move(:WISH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:RATTATA, 5)
+dec.shiny = true
+dec.form = 0
+dec.ability_index = 2
+dec.learn_move(:PANICSONG)
+dec.learn_move(:HOLDBACK)
+dec.learn_move(:EXTREMESPEED)
+dec.learn_move(:WISH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:KANGASKHAN, 5)
+dec.shiny = true
+dec.ability_index = 2
+dec.learn_move(:PEEKABOOPUNCH)
+dec.learn_move(:CELEBRATE)
+dec.learn_move(:ONEPUNCHATTACK)
+dec.learn_move(:WISH)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+dec = Pokemon.new(:LUGIA, 70)
+dec.shiny = true
+dec.ability_index = 2
+dec.learn_move(:PSYCHOBOOST)
+dec.learn_move(:FEATHERDANCE)
+dec.learn_move(:CELEBRATE)
+dec.learn_move(:CYCLONE)
+GameData::Stat.each_main { |s| dec.iv[s.id] = 31 }
+dec.calc_stats
+dec.record_first_moves
+pbAddPokemon(dec)
+
+
+
+
+pkmn = Pokemon.new(:PONYTA, 5)
+pkmn.calc_stats
+pbAddPokemonSilent(pkmn)
+$player.pokedex.register(pkmn) if !pkmn.egg?
+
+    setBattleRule("raidStyleCapture", { 
+    :capture_chance => 255
+    })
+pkmn = Pokemon.new(:HOOTHOOT, 50)
+pkmn.shiny = true
+pkmn.calc_stats
+WildBattle.start(pkmn)
+
+
+    setBattleRule("cannotRun")
+    setBattleRule("disablePokeBalls")
+    setBattleRule("raidStyleCapture", { 
+    :capture_chance => 255
+    })
+    pkmn = Pokemon.new(:DRAPHINE, 100)
+    pkmn.reset_moves
+    pkmn.learn_move(:DRAGONFORCE)
+    pkmn.learn_move(:PLAYROUGH)
+    pkmn.learn_move(:ICEBEAM)
+    pkmn.learn_move(:DIVINESPEED)
+    pkmn.calc_stats
+	WildBattle.start(pkmn)
+	
+	
+	In IR Nearly Vomiting Caught on CAMERA!, you capture the moment with surreal precision: IR, mouthless and modular, somehow on the verge of vomiting. It’s like his emotional subroutines are so overwhelmed they’re triggering phantom nausea. The absurdity of a robot raccoon dog nearly throwing up—without a digestive system—is peak Alter Smash Brothers.
+
+
+pbMessage(_INTL("WHEEEEEEEEEEEEEEEEEEE!!!!!!"))
+setBattleRule("1v3")
+WildBattle.start(:BLISSEY, 100, :BLISSEY, 100, :BLISSEY, 100)
+
+
+pbMessage(_INTL("WHEEEEEEEEEEEEEEEEEEE!!!!!!"))
+setBattleRule("1v3")
+WildBattle.start(:BLISSEY, 45, :BLISSEY, 45, :BLISSEY, 45)
+
+
+setBattleRule("1v3")
+WildBattle.start(:GASTLY, 25, :HAUNTER, 27, :GENGAR, 35)
+
+$player.party[0].moves.clear
+$player.party[0].learn_move(:PANICSONG)
+$player.party[0].learn_move(:WISH)
+$player.party[0].record_first_moves
+  $player.party[0].moves.length.times do |i|
+  $player.party[0].moves[i].ppup = 3
+  end
+$player.party[0].heal
+$player.party[0].calc_stats
+
+
+
+Compiler.write_all
+pbWait(2)
+Compiler.compile_all(true)
+System.reload_cache
+pbMessage(_INTL("Here ya go!!!!!!!"))
+
+
+Compiler.update_maebug
+pbMessage(_INTL("All systems updated"))
+		
+    pkmn = $player.last_party
+    pkmn.learn_move(:SWORDSDANCE)
+    pkmn.calc_stats
+
+
+     $game_temp.begun_new_game = false
+      pbSEPlay("GUI save choice")
+      if Game.save
+        pbMessage("\\se[]" + _INTL("{1} saved the game.", $player.name) + "\\me[GUI save game]\\wtnp[20]")
+        ret = true
+      else
+        pbMessage("\\se[]" + _INTL("Save failed.") + "\\wtnp[30]")
+        ret = false
+      end
+	  
+	  
+module Package
+def self.close(gift)
+  ret = [Zlib::Deflate.deflate(Marshal.dump(gift))].pack("m")
+  return ret
+end
+
+def self.open(gift)
+  return [] if nil_or_empty?(gift)
+  ret = Marshal.restore(Zlib::Inflate.inflate(gift.unpack("m")[0]))
+  if ret
+    ret.each do |gft|
+      if gft[1] == 0   # Pokémon
+        gft[2] = gft[2]
+      else   # Item
+        gft[2] = GameData::Item.get(gft[2]).id
+      end
+    end
+  end
+  return ret
+end
+end
+
+pkmn = $player.first_party
+echoln(Package.close(pkmn))
+
+echoln(Package.open(pkmn))
+
+
+pbGenerateEgg(:PUPGLOVE, text = "Faraway place")
+egg = $player.last_party
+egg.shiny = false
+egg.learn_move(:HIDDENPOWER2)
+egg.hiddenPowerType = :ROCK
+egg.hiddenPowerBase = 70
+egg.hiddenPowerAccuracy = 85
+egg.hiddenPowerCategory = 0
+egg.calc_stats
+
+
+WildBattle.start(:KECLEON, 20)
+
+new_level = pbBalancedLevel($player.party) - 4 + rand(5)   # For variety
+new_level = new_level.clamp(1, GameData::GrowthRate.max_level)
+p = Pokemon.new(:KECLEON, new_level)
+p.shiny = false
+p.learn_move(:HIDDENPOWER2)
+p.learn_move(:COLORCLAW)
+p.hiddenPowerType = :PSYCHIC
+p.hiddenPowerBase = 75
+p.hiddenPowerAccuracy = 90
+p.hiddenPowerCategory = 0
+p.calc_stats
+WildBattle.start(p)
+
+
+p = Pokemon.new(:DURALUDON, 45)
+p.learn_move(:DEPLETIONBLAST)
+p.shiny = true
+p.record_first_moves
+p.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+WildBattle.start(p)
+
+
+pbMessage(_INTL("Wild CLEFAIRY appeared!"))
+WildBattle.start(:CLEFAIRY, 100)
+
+
+$game_screen.start_flash(Color.new(255, 255, 255), 20)
+
+pbGenerateEgg(:EEVEE, text = "The Mysterious Dimension")
+p = $player.last_party
+p.hue = 120
+p.learn_move(:COSMICTAIL)
+p.add_first_move(:COSMICTAIL)
+p.learn_move(:WISH)
+p.add_first_move(:WISH)
+p.learn_move(:EXTREMESPEED)
+p.add_first_move(:EXTREMESPEED)
+p.learn_move(:PEEKABOOPUNCH)
+p.add_first_move(:PEEKABOOPUNCH)
+p.first_moves = [:ASTRALSPIN, :EXTREMESPEED, :WISH, :PEEKABOOPUNCH, :COSMICTAIL, :PANICSONG, :ASTRALSHOT, :COSMICPOWER]
+p.egg_groups = [:Undiscovered]
+p.record_first_moves
+p.calc_stats
+
+
+p = $player.last_party
+p.types = [:FIRE]
+p.learn_move(:FIRETAIL)
+p.add_first_move(:FIRETAIL)
+p.learn_move(:WISH)
+p.add_first_move(:WISH)
+p.learn_move(:BOUNCE)
+p.add_first_move(:BOUNCE)
+p.first_moves = [:FIRETAIL, :WISH]
+p.record_first_moves
+p.calc_stats
+
+
+p = $player.last_party
+p.learn_move(:PANICSONG)
+p.record_first_moves
+p.calc_stats
+
+gio = Pokemon.new(:BLISSEY, 100)
+gio.calc_stats
+setBattleRule("1v3")
+WildBattle.start(gio, gio, gio)
+
+p = Pokemon.new(:ARCEUS, 100)
+p.baseStats
+
+
+
+#reload
+p = $player.party[0]
+p.bst = {:HP=>999, :ATTACK=>999, :DEFENSE=>999, :SPECIAL_ATTACK=>999, :SPECIAL_DEFENSE=>999, :SPEED=>999}
+p.calc_stats
+
+p = $player.party[0]
+p.types = nil
+p.bst = nil
+p.calc_stats
+
+p = $player.party[0]
+p.species = GameData::Species.get(p.species).get_baby_species(false)
+p.calc_stats
+
+Innocence doesn't get you far...
+
+
+
+
+gio = Pokemon.new(:ARCEUS, 100)
+#gio.shiny = true
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+pbMessage(_INTL("{1}: Innocence doesn't get you far...",  gio.name))
+WildBattle.start(gio)
+
+gio = Pokemon.new(:GIRATINA, 85)
+#gio.shiny = true
+gio.calc_stats
+setBattleRule("battleIntroText", "{1} wants to fight!")
+pbMessage(_INTL("{1}: You shouldn't have done that!",  gio.name))
+WildBattle.start(gio)
+
+
+p = Pokemon.new(:SHEDINJA, 100)
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.ability_index = 2
+p.calc_stats
+pbMessage(_INTL("{1}: Add me!", p.name))
+pbAddPokemonSilent(p)

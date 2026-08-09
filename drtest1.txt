@@ -1,0 +1,40 @@
+    pbMoveRoute(
+      $game_player,
+      [PBMoveRoute::RIGHT,
+       PBMoveRoute::RIGHT,
+       PBMoveRoute::RIGHT,
+       PBMoveRoute::UP],
+      pbWait
+    )
+
+    # Messages
+    @entry_texts.each_with_index do |msg, i|
+      pbBGMPlay("[Theme] FRLG - Tense Battle") if i == @entry_texts.length - 1
+      pbMessage(msg)
+    end
+
+
+Pokemon.new(:ZYGARDE, 75).tap do |pkmn|
+   pkmn.name = "Dr. Test"
+   pkmn.ability = :POWERCONSTRUCT
+   pkmn.moves = [:COREENFORCER, :THOUSANDARROWS, :HAZE, :MAGNETBOMB]
+   pkmn.poke_ball = :MASTERBALL
+
+end
+
+
+class Pokemon
+  def types
+    @types_override || species_data.types.clone
+  end
+
+  def type1=(val)
+    @types_override ||= species_data.types.clone
+    @types_override[0] = val
+  end
+
+  def type2=(val)
+    @types_override ||= species_data.types.clone
+    @types_override[1] = val
+  end
+end

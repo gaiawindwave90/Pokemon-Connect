@@ -1,0 +1,373 @@
+################
+pkmn = $player.party[0]
+newpkmn = $player.party[1]
+pkmn.bst = newpkmn.baseStats
+pkmn.calc_stats
+pbMessage(_INTL("{1}: Why should I ever, {2}!?", pkmn.name, newpkmn.name))
+
+pkmn = $player.party[0]
+newpkmn = $player.party[1]
+pkmn.ability = newpkmn.ability
+pkmn.calc_stats
+pbMessage(_INTL("{1}: Why should I ever, {2}!?", pkmn.name, newpkmn.name))
+
+pkmn = $player.party[0]
+newpkmn = $player.party[1]
+pkmn.types = newpkmn.types
+pkmn.calc_stats
+pbMessage(_INTL("{1}: Why should I ever, {2}!?", pkmn.name, newpkmn.name))
+
+pkmn = $player.party[0]
+newpkmn = $player.party[1]
+pkmn.hiddenPowerType = newpkmn.hiddenPowerType
+pkmn.hiddenPowerBase = newpkmn.hiddenPowerBase
+pkmn.hiddenPowerAccuracy = hiddenPowerAccuracy
+pkmn.calc_stats
+pbMessage(_INTL("{1}: {2}, you too with a Hidden Power!?", pkmn.name, newpkmn.name))
+
+################
+pkmn = $player.party[0]
+$player.pokedex.register(pkmn) if !pkmn.egg?
+$player.pokedex.set_seen(pkmn.species)
+$player.pokedex.set_owned(pkmn.species)
+
+pkmn2 = $player.party[1]
+$player.pokedex.register(pkmn2) if !pkmn2.egg?
+$player.pokedex.set_seen(pkmn2.species)
+$player.pokedex.set_owned(pkmn2.species)
+
+pkmn3 = $player.party[3]
+$player.pokedex.register(pkmn3) if !pkmn3.egg?
+$player.pokedex.set_seen(pkmn3.species)
+$player.pokedex.set_owned(pkmn3.species)
+################
+
+################
+  DOWN                  = 1
+  LEFT                  = 2
+  RIGHT                 = 3
+  UP                    = 4
+  LOWER_LEFT            = 5
+  LOWER_RIGHT           = 6
+  UPPER_LEFT            = 7
+  UPPER_RIGHT           = 8
+  RANDOM                = 9
+  TOWARD_PLAYER         = 10
+  AWAY_FROM_PLAYER      = 11
+  FORWARD               = 12
+  BACKWARD              = 13
+  JUMP                  = 14   # xoffset, yoffset
+  WAIT                  = 15   # frames
+  TURN_DOWN             = 16
+  TURN_LEFT             = 17
+  TURN_RIGHT            = 18
+  TURN_UP               = 19
+  TURN_RIGHT90          = 20
+  TURN_LEFT90           = 21
+  TURN180               = 22
+  TURN_RIGHT_OR_LEFT90  = 23
+  TURN_RANDOM           = 24
+  TURN_TOWARD_PLAYER    = 25
+  TURN_AWAY_FROM_PLAYER = 26
+  SWITCH_ON             = 27   # 1 param
+  SWITCH_OFF            = 28   # 1 param
+  CHANGE_SPEED          = 29   # 1 param
+  CHANGE_FREQUENCY      = 30   # 1 param
+  WALK_ANIME_ON         = 31
+  WALK_ANIME_OFF        = 32
+  STEP_ANIME_ON         = 33
+  STEP_ANIME_OFF        = 34
+  DIRECTION_FIX_ON      = 35
+  DIRECTION_FIX_OFF     = 36
+  THROUGH_ON            = 37
+  THROUGH_OFF           = 38
+  ALWAYS_ON_TOP_ON      = 39
+  ALWAYS_ON_TOP_OFF     = 40
+  GRAPHIC               = 41   # Name, hue, direction, pattern
+  OPACITY               = 42   # 1 param
+  BLENDING              = 43   # 1 param
+  PLAY_SE               = 44   # 1 param
+  SCRIPT                = 45   # 1 param
+  SCRIPT_ASYNC          = 101   # 1 param
+################
+
+
+################
+################
+
+
+################
+p = $player.party[0]
+p.speciesName = "David"
+
+TrainerBattle.start(:TEAMROCKET_F, "Grunt", 2)
+TrainerBattle.start(:SCIENTIST, "Wily")
+TrainerBattle.start(:QUIZMASTER, "Norbert")
+################
+
+
+################
+pkmn = $player.party[0]
+pkmn.tera_type = :DARK
+pkmn.species = :PURRLOIN
+pkmn.reset_moves
+pkmn.level=100
+pkmn.calc_stats
+$player.pokedex.register(pkmn) if !pkmn.egg?
+################
+
+
+################
+p = Pokemon.new(:PORYGON, 10)
+p.shiny = true
+p.hue = 60
+p.ability = :PROTEAN
+p.super_shiny = false
+p.types = [:STELLAR]
+p.hiddenPowerType = :NUCLEAR
+p.hiddenPowerBase = 700
+p.hiddenPowerAccuracy = 0
+p.moves.clear
+p.learn_move(:REDPILL)
+p.bst = {:HP=>999, :ATTACK=>999, :DEFENSE=>999, :SPECIAL_ATTACK=>999, :SPECIAL_DEFENSE=>999, :SPEED=>999}
+  p.moves.length.times do |i|
+  p.moves[i].ppup = 99
+  end
+p.egg_groups = [:Undiscovered]
+GameData::Stat.each_main { |s| p.iv[s.id] = 31 }
+p.calc_stats
+#pbMessage(_INTL("{1}: Let the king of the world handle this!", p.name))
+WildBattle.start(p)
+################
+
+
+################
+gio = Pokemon.new(:DARKRAI, 100)
+gio.shiny  = false
+gio.hiddenPowerType = :GHOST
+gio.hiddenPowerBase = 95
+gio.learn_move(:DARKVOID)
+gio.learn_move(:NIGHTMARE)
+gio.learn_move(:DREAMEATER)
+gio.learn_move(:SHADOWBALL)
+gio.bst = {:HP=>100, :ATTACK=>120, :DEFENSE=>100, :SPECIAL_ATTACK=>170, :SPECIAL_DEFENSE=>100, :SPEED=>130}
+GameData::Stat.each_main { |s| gio.iv[s.id] = 31 }
+gio.types = [:DARK, :GHOST]
+gio.calc_stats
+pbMessage(_INTL("{1}: BEGONE, MONSTER!", gio.name))
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+WildBattle.start(gio)
+
+
+################
+dusk = Pokemon.new(:NECROZMA, 100)
+dusk.shiny  = false
+dusk.gender  = 0 
+dusk.form  = 1 #Dusk Mane
+GameData::Stat.each_main { |s| dusk.iv[s.id] = 31 }
+dusk.ability = :SUPERSOLARIZER
+dusk.calc_stats
+pbMessage(_INTL("{1}: Return to humanity!", dusk.name))
+WildBattle.start(dusk)
+
+dawn = Pokemon.new(:NECROZMA, 100)
+dawn.shiny  = false
+dawn.gender  = 1 
+dawn.form = 2 #Dawn Wings
+GameData::Stat.each_main { |s| dawn.iv[s.id] = 31 }
+dawn.ability = :SUPERLUNARIZER
+dawn.calc_stats
+pbMessage(_INTL("{1}: And you are too!", dawn.name))
+WildBattle.start(dawn)
+################
+
+
+################
+dusk = Pokemon.new(:NECROZMA, 100)
+dusk.shiny  = false
+dusk.item  = :ULTRANECROZIUMZ
+dusk.gender  = 0 
+dusk.form  = 1 #Dusk Mane
+GameData::Stat.each_main { |s| dusk.iv[s.id] = 31 }
+dusk.ability = :SUPERSOLARIZER
+dusk.calc_stats
+WildBattle.start(dusk)
+
+setBattleRule("wildBattleMode")
+dawn = Pokemon.new(:NECROZMA, 100)
+dawn.shiny  = false
+dawn.item  = :ULTRANECROZIUMZ 
+dawn.gender  = 1 
+dawn.form = 2 #Dawn Wings
+GameData::Stat.each_main { |s| dawn.iv[s.id] = 31 }
+dawn.ability = :SUPERLUNARIZER
+dawn.calc_stats
+WildBattle.start(dawn)
+
+
+################
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+black = Pokemon.new(:KYUREM, 100)
+black.shiny  = false
+black.name  = "Maxwell"
+black.forceMale
+black.form  = 2 #Black
+black.ability = :FREEZEYIN
+black.types = [:DRAGON, :ICE, :ELECTRIC]
+black.learn_move(:FUSIONBOLT)
+black.learn_move(:FREEZESHOCK)
+GameData::Stat.each_main { |s| black.iv[s.id] = 31 }
+black.calc_stats
+pbMessage(_INTL("{1}: Start the truth...", black.name))
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+WildBattle.start(black)
+
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+white = Pokemon.new(:KYUREM, 100)
+white.shiny  = false
+white.name  = "Annabelle"
+white.forceFemale
+white.form  = 1 #White
+white.ability = :FREEZEYANG
+white.learn_move(:FUSIONFLARE)
+white.learn_move(:ICEBURN)
+white.types = [:DRAGON, :ICE, :FIRE]
+GameData::Stat.each_main { |s| white.iv[s.id] = 31 }
+white.calc_stats
+pbMessage(_INTL("{1}: ...And ideas!", white.name))
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  }
+})
+WildBattle.start(white)
+
+pbEachPokemon { |pkmn, box| pkmn.heal }
+pbEachPokemon { |pkmn, box| pkmn.calc_stats }
+pbMessage(_INTL("{1}: {2}, we should split up!", black.name, white.name))
+pbMessage(_INTL("{1}: Right, {2}!", white.name, black.name))
+################
+
+################
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_foe" => {
+  "setBattler" => :Self, 
+  "text"     => "Defeat {1} to archive your goal!"
+  },
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  },
+#---------------------------------------
+  "BattleEndLose" => {
+  "wildFlee"   => true
+    }
+})
+
+
+setBattleRule("editWildPokemon", {
+  :name     => "XZ",
+  :memento  => :MIGHTIESTMARK,
+  :nature  => :ADAMANT,
+  :item       => :STARDUST,
+  :hp_level   => 15,
+  :ability_index   => 2,
+  :gender   => 0,
+  :hiddenPowerType   => :STELLAR,
+  :hiddenPowerBase   => 250,
+  :scale   => 255,
+  :moves => [:TORCHSONG, :FLOWERTRICK, :AQUASTEP, :MYSTERYPOWER],
+  :immunities  =>  [:OHKO, :ESCAPE, :INDIRECT, :PPLOSS, :TYPECHANGE, :ITEMREMOVAL, :INDIRECT, :CONFUSION, :ABILITYREMOVAL, :DISABLE, :STATDROPS, :ALLSTATUS, :CRITICALHIT, :FLINCH, :SELFKO, :TRANSFORM]
+})
+setBattleRule("databoxStyle", [:Long, "{1} the Challenger"])
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+pbMessage(_INTL("GET THE FUCK OVER HERE!"))
+WildBattle.start(:MEWTWO, 100)
+################
+
+################
+pbWait(1)
+pbMoveRoute($game_player, [
+  PBMoveRoute::CHANGE_SPEED, 2, 
+  PBMoveRoute::BACKWARD,
+  PBMoveRoute::BACKWARD,
+  PBMoveRoute::BACKWARD,
+])
+pbWait(3)
+pbMessage(_INTL("{1}: Welcome, {2}! I hope you ended up my day!",  $player.party[0].name, $player.name))
+pbMessage(_INTL("{1}: What are you talking about?",  $player.name))
+pbMessage(_INTL("{1}: You are going to smash my ass off so have at you!",  $player.party[0].name))
+pbWait(1)
+pbMessage(_INTL("{1}: Sam, attack {2}! NOW!",  $player.party[0].name, $player.name))
+setBattleRule("midbattleScript", {
+#---------------------------------------
+  "RoundStartCommand_1_foe" => {
+  "setBattler" => :Self, 
+  "text"     => "Defeat {1} to archive your goal!"
+  },
+#---------------------------------------
+  "RoundStartCommand_1_player" => {
+    "setBattler" => :Self,
+    "disableItems" => true,
+     "text"        => "Items are disabled for this battle!"
+  },
+#---------------------------------------
+  "BattleEndLose" => {
+  "wildFlee"   => true
+    }
+})
+
+
+setBattleRule("editWildPokemon", {
+  :name     => "Sam",
+  :memento  => :MIGHTIESTMARK,
+  :nature  => :ADAMANT,
+  :item       => :GRISEOUSCORE,
+  :form       => 1,
+  :hp_level   => 25,
+  :ability_index   => 2,
+  :gender   => 0,
+  :hiddenPowerType   => :DARK,
+  :hiddenPowerBase   => 170,
+  :scale   => 255,
+  :moves => [:SHADOWFORCE, :HIDDENPOWER2, :DRAGONCLAW, :EARTHPOWER],
+  :immunities  =>  [:OHKO, :ESCAPE, :INDIRECT, :PPLOSS, :TYPECHANGE, :ITEMREMOVAL, :INDIRECT, :CONFUSION, :ABILITYREMOVAL, :DISABLE, :STATDROPS, :ALLSTATUS, :CRITICALHIT, :FLINCH, :SELFKO, :TRANSFORM]
+})
+setBattleRule("databoxStyle", [:Long, "{1} the Dimensional Demon"])
+setBattleRule("battleIntroText", "{1} wants to fight!")
+setBattleRule("cannotRun")
+setBattleRule("disablePokeBalls")
+pbMessage(_INTL("Sam: You shouldn't have done that!"))
+WildBattle.start(:GIRATINA, 100)
+################
+
+################
+if it's a word then you use the " pbSet(444,pbEnterNPCName("Password",1,24,"",Sprite)) " command and then use a condition branch to compare the two with each other like this with script and something like this
+
+$game_variables[444] == "Whiskers!"
+################

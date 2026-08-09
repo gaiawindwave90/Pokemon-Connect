@@ -1,0 +1,61 @@
+def burn_team
+  for i in 0...$Trainer.party.length
+    $Trainer.party[i].status = PBStatuses::BURN
+  end
+end
+
+def hurt_team(percentage) # Call an event with hurt_team(20) to make an 80% damage to the team, as an example.
+  for i in 0...$Trainer.party.length
+    calc = ($Trainer.party[i].hp * (percentage / 100.0)).floor
+    $Trainer.party[i].hp = calc
+  end
+end
+
+
+def self.fight_brock
+      trainer_party = []
+
+      brock_onix_data = {
+        species: :STEELIX,
+        level: 14,
+        shiny: true,
+        nickname: "Smash Head",
+        item: :SITRUSBERRY,
+        moves: [:IRONHEAD, :OUTRAGE, :SANDTOMB, :IRONDEFENSE],
+        types: [:STEEL, :DRAGON],
+        base_stats: { special_defense: 200, defense: 200, attack: 150 }
+      }
+
+    # geodude_data= {
+        species: :GEODUDE,
+        level: 12,
+        nickname: "Rocky",
+        item: :SITRUSBERRY,
+        moves: [:HEADSMASH, :IRONDEFENSE, :ROCKTOMB, :EARTHQUAKE],
+        types: [:ROCK],
+        base_stats: { defense: 150, attack: 100 }
+}
+   
+      # The Onix is created and added to the team.
+      trainer_party.push(ZBox::PokemonFactory.create(brock_onix_data))
+
+      # More Pokémon can be added if needed.
+      # trainer_party.push(ZBox::PokemonFactory.create(geodude_data))
+   
+      trainer = pbLoadTrainer(:LEADER_Brock, "Brock")
+
+      # The team we just created is assigned.
+      trainer.party = trainer_party
+
+      # The battle is started using the Trainer object we have prepared.
+      TrainerBattle.start(trainer)
+    end
+
+
+
+# saving Pokemon data to file
+pkmn = Pokemon.new(:DITTO, 5)
+save_data(pkmn, 'DITTO.pkmn')
+
+# and then later loading Pokemon data from file
+pkmn = load_data('DITTO.pkmn')
